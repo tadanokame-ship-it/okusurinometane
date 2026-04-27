@@ -1,6 +1,9 @@
 package jp.co.developersb.controller.chapter3_controller;
 
+import jp.co.developersb.dto.chapter3_dto.CalcForm;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -13,11 +16,14 @@ public class ExerciseController3 {
     /* -- no5_@RestController 練習問題1 --*/
     /* -- コードを追加する -- */
 
-    /* -- no8_@RequestParam 練習問題2 --*/
+    /* -- no9_@RequestParam 練習問題2 --*/
     /* -- コードを追加する -- */
 
     /* -- no12_DTO 練習問題3 --*/
-    /* -- コードを追加する -- */
+    @GetMapping("/calc-dto")
+    public String calcDto(CalcForm form) {
+        return form.a() + " * " + form.b()  + "は" + form.a() * form.b() + "になります。";
+    }
 
 
 }
