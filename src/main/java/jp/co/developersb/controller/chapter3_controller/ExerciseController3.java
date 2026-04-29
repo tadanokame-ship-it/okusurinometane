@@ -22,6 +22,5 @@ public class ExerciseController3 {
     /* -- no15_バリデーション 練習問題4 --*/
     /* -- コードを追加する -- */
 
-
 }
 
