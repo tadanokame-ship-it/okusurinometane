@@ -18,12 +18,12 @@ public class LectureController4 {
         this.lectureProductService = lectureProductService;
     }
 
-    @PostMapping("/products")
+    @PostMapping("/product")
     public ProductResponse4 createProduct(@Valid @RequestBody ProductRequest4 request) {
         return lectureProductService.createProduct(request);
     }
 
-    @GetMapping("/products")
+    @GetMapping("/product")
     public List<ProductResponse4> findAllProducts() {
         return lectureProductService.findAllProducts();
     }

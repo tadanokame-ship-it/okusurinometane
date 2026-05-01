@@ -18,15 +18,15 @@ public class ExerciseController4 {
         this.exerciseProductService = exerciseProductService;
     }
 
-    @PostMapping("/products")
+    @PostMapping("/product")
     public ProductResponse4 createProduct(@Valid @RequestBody ProductRequest4 request) {
-        // TODO: exerciseProductServiceのcreateProductメソッドを呼び出してください
+        // TODO: 7.exerciseProductServiceのcreateProductメソッドを呼び出してください
         return null;
     }
 
-    @GetMapping("/products")
+    @GetMapping("/product")
     public List<ProductResponse4> findAllProducts() {
-        // TODO: exerciseProductServiceのfindAllProductsメソッドを呼び出してください
+        // TODO: 9.exerciseProductServiceのfindAllProductsメソッドを呼び出してください
         return null;
     }
 }
