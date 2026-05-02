@@ -20,7 +20,7 @@ public class ExerciseProductService4 {
 
         // TODO: 3.新しく作成する商品のインスタンスを生成してください
 
-        // TODO: 4.productsに作成した商品を追加してください
+        // TODO: 4.productsに新しく作成した商品を追加してください
 
         // TODO: 5.nextIdを1増やしてください
 
