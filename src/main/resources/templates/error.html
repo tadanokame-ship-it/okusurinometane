@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/chapter6-static/css/app6.css}">
+</head>
+<body>
+<main class="container narrow">
+    <section class="page-head">
+        <h1 th:text="|${status} Error|">Error</h1>
+        <p th:text="${error}">アクセスできません。</p>
+        <a class="button" th:href="@{/product-list}">商品一覧へ戻る</a>
+    </section>
+</main>
+</body>
+</html>
