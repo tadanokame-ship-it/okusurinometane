@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #4a2739;
+  background: #fff4f8;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 0 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #f4bfd3;
+  box-shadow: 0 8px 24px rgba(194, 45, 112, 0.08);
+}
+
+.brand {
+  color: #b52665;
+  font-weight: 700;
+}
+
+.login-status {
+  color: #8a526c;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav,
+.nav form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.container {
+  width: min(960px, calc(100% - 32px));
+  margin: 40px auto;
+}
+
+.narrow {
+  width: min(480px, calc(100% - 32px));
+}
+
+.page-head {
+  margin-bottom: 24px;
+}
+
+.page-head h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+.page-head p {
+  margin: 0;
+  color: #8f6a7d;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.product-card,
+.form,
+table {
+  background: #ffffff;
+  border: 1px solid #f4bfd3;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(194, 45, 112, 0.08);
+}
+
+.product-card {
+  padding: 20px;
+}
+
+.product-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.product-card p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #e9a6c4;
+  border-radius: 6px;
+  background: #fffcff;
+  font: inherit;
+}
+
+input:focus {
+  border-color: #db3f82;
+  outline: 3px solid #ffd4e6;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+}
+
+.check input {
+  width: auto;
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #db3f82;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: #c42d70;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f8d8e5;
+  text-align: left;
+}
+
+th {
+  background: #ffeaf2;
+  color: #8f1f52;
+}
+
+.alert,
+.error {
+  color: #b42354;
+}
+
+.page-head .alert {
+  color: #b42354;
+  font-weight: 700;
+}
+
+.notice {
+  color: #b52665;
+}
+
+.empty {
+  color: #8f6a7d;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+input::placeholder {
+  color: #c0c0c0;
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .nav,
+  .nav form,
+  .actions,
+  .row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar {
+    padding: 18px 20px;
+  }
+}
