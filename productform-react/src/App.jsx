@@ -20,7 +20,7 @@ function Header({ auth, onLogout, loginOnly = false }) {
           {!auth.authenticated && <span className="login-status">未ログイン状態</span>}
           {auth.authenticated && (
             <form onSubmit={onLogout}>
-              <span className="login-status">{auth.username}でログイン中</span>
+              <span className="login-status">{auth.username} でログイン中</span>
               <button type="submit">ログアウト</button>
             </form>
           )}
