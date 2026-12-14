@@ -4,8 +4,8 @@
 
 body {
   margin: 0;
-  color: #4a2739;
-  background: #fff4f8;
+  color: #4a2c14;
+  background: #fff6ec;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -22,17 +22,17 @@ a {
   min-height: 64px;
   padding: 0 32px;
   background: #ffffff;
-  border-bottom: 1px solid #f4bfd3;
-  box-shadow: 0 8px 24px rgba(194, 45, 112, 0.08);
+  border-bottom: 1px solid #f5cf9f;
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.08);
 }
 
 .brand {
-  color: #b52665;
+  color: #c2410c;
   font-weight: 700;
 }
 
 .login-status {
-  color: #8a526c;
+  color: #9a5b2e;
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
@@ -65,7 +65,7 @@ a {
 
 .page-head p {
   margin: 0;
-  color: #8f6a7d;
+  color: #96755a;
 }
 
 .row {
@@ -85,9 +85,9 @@ a {
 .form,
 table {
   background: #ffffff;
-  border: 1px solid #f4bfd3;
+  border: 1px solid #f5cf9f;
   border-radius: 8px;
-  box-shadow: 0 12px 30px rgba(194, 45, 112, 0.08);
+  box-shadow: 0 12px 30px rgba(217, 119, 6, 0.08);
 }
 
 .product-card {
@@ -120,15 +120,15 @@ input {
   width: 100%;
   min-height: 40px;
   padding: 8px 10px;
-  border: 1px solid #e9a6c4;
+  border: 1px solid #f0b27a;
   border-radius: 6px;
   background: #fffcff;
   font: inherit;
 }
 
 input:focus {
-  border-color: #db3f82;
-  outline: 3px solid #ffd4e6;
+  border-color: #ea7a1f;
+  outline: 3px solid #ffe3c2;
 }
 
 .check {
@@ -150,7 +150,7 @@ button,
   border: 0;
   border-radius: 6px;
   color: #ffffff;
-  background: #db3f82;
+  background: #ea7a1f;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -158,7 +158,7 @@ button,
 
 button:hover,
 .button:hover {
-  background: #c42d70;
+  background: #c75b0a;
 }
 
 table {
@@ -170,31 +170,31 @@ table {
 th,
 td {
   padding: 12px 14px;
-  border-bottom: 1px solid #f8d8e5;
+  border-bottom: 1px solid #f7e0c4;
   text-align: left;
 }
 
 th {
-  background: #ffeaf2;
-  color: #8f1f52;
+  background: #fff0dd;
+  color: #9a3d08;
 }
 
 .alert,
 .error {
-  color: #b42354;
+  color: #b45309;
 }
 
 .page-head .alert {
-  color: #b42354;
+  color: #b45309;
   font-weight: 700;
 }
 
 .notice {
-  color: #b52665;
+  color: #c2410c;
 }
 
 .empty {
-  color: #8f6a7d;
+  color: #96755a;
 }
 
 .actions {

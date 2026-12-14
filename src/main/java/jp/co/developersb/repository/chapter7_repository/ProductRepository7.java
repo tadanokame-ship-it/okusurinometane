@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProductRepository7 extends JpaRepository<ProductInfo7, Long> {
 
-    List<ProductInfo7> findByPublishedTrueOrderByIdDesc();
+    List<ProductInfo7> findAllByOrderByIdDesc();
 }

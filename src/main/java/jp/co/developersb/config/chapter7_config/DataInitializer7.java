@@ -26,10 +26,10 @@ public class DataInitializer7 {
             }
 
             if (productRepository.count() == 0) {
-                productRepository.save(new ProductInfo7("いちごタピオカミルクティ", 420, 16, true));
-                productRepository.save(new ProductInfo7("ほうじ茶タピオカミルクティ", 580, 22, true));
-                productRepository.save(new ProductInfo7("ハニーバターワッフル", 760, 9, true));
-                productRepository.save(new ProductInfo7("ハニーキャラメルザッハトルテ", 1280, 4, true));
+                productRepository.save(new ProductInfo7("2026-12-11", 1, 1, true));
+                productRepository.save(new ProductInfo7("2026-12-12", 1, 0, true));
+                productRepository.save(new ProductInfo7("2026-12-13", 1, 1, false));
+                productRepository.save(new ProductInfo7("2026-12-14", 1, 0, false));
             }
         };
     }

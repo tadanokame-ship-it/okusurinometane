@@ -14,7 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "productinfo7")
+@Table(name = "medication_records")
 public class ProductInfo7 {
 
     @Id
@@ -23,30 +23,31 @@ public class ProductInfo7 {
 
     @NotBlank
     @Column(nullable = false)
-    private String name;
+    private String recordDate;
 
     @Min(0)
     @Column(nullable = false)
-    private Integer price;
+    private Integer morningTaken;
 
     @Min(0)
     @Column(nullable = false)
-    private Integer stock;
+    private Integer noonTaken;
 
     @Column(nullable = false)
-    private boolean published;
+    private boolean nightTaken;
+    private String memo;
 
     public ProductInfo7() {
     }
 
-    public ProductInfo7(String name, Integer price, boolean published) {
-        this(name, price, 0, published);
+    public ProductInfo7(String recordDate, Integer morningTaken, boolean nightTaken) {
+        this(recordDate, morningTaken, 0, nightTaken);
     }
 
-    public ProductInfo7(String name, Integer price, Integer stock, boolean published) {
-        this.name = name;
-        this.price = price;
-        this.stock = stock;
-        this.published = published;
+    public ProductInfo7(String recordDate, Integer morningTaken, Integer noonTaken, boolean nightTaken) {
+        this.recordDate = recordDate;
+        this.morningTaken = morningTaken;
+        this.noonTaken = noonTaken;
+        this.nightTaken = nightTaken;
     }
 }

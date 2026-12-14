@@ -11,11 +11,11 @@ const LOGOUT_URL = '/api/logout'
 function Header({ auth, onLogout, loginOnly = false }) {
   return (
     <header className="topbar">
-      <a className="brand" href="/product-list">商品管理フォーム</a>
+      <a className="brand" href="/product-list" style={{ fontSize: '32px' }}>💊おくすりのめたね</a>
       {!loginOnly && (
         <nav className="nav">
-          <a href="/product-list">商品一覧</a>
-          {auth.isAdmin && <a href="/product-management">商品管理</a>}
+          <a href="/product-list">服用記録一覧</a>
+          {auth.isAdmin && <a href="/product-management">記録管理</a>}
           {!auth.authenticated && <a href="/login">ログイン</a>}
           {!auth.authenticated && <span className="login-status">未ログイン状態</span>}
           {auth.authenticated && (
@@ -101,42 +101,59 @@ function LoginPage({ auth }) {
 
 function ProductList({ products, loading }) {
   if (loading) {
-    return <p className="empty">商品を読み込み中です。</p>
+    return <p className="empty">記録を読み込み中です。</p>
   }
 
   if (products.length === 0) {
-    return <p className="empty">表示できる商品はまだありません。</p>
+    return <p className="empty">表示できる記録はまだありません。</p>
   }
 
   return (
     <section className="grid">
-      {products.map((product) => (
-        <article className="product-card" key={product.id}>
-          <h2>{product.name}</h2>
-          <p><span>¥</span><span>{product.price.toLocaleString()}</span></p>
-        </article>
-      ))}
+      {products.map((product, index) => (
+          <article className="product-card" key={product.id} style={index === 0 ? { backgroundColor: '#fff0f5', border: '2px solid #e88bb0' } : {}}>
+            <h2>{product.recordDate}</h2>
+
+            <p>
+              <span>朝の服用：</span>
+              <span style={{ color: product.morningTaken === 1 ? '#d64545' : '#3b6fd4', fontWeight: 'bold' , fontSize: '20px' }}>{product.morningTaken === 1 ? '◎' : '×'}</span>
+            </p>
+            <p>
+              <span>昼の服用：</span>
+              <span style={{ color: product.noonTaken === 1 ? '#d64545' : '#3b6fd4', fontWeight: 'bold' , fontSize: '20px' }}>{product.noonTaken === 1 ? '◎' : '×'}</span>
+            </p>
+            <p>
+              <span>夜の服用：</span>
+              <span style={{ color: product.nightTaken ? '#d64545' : '#3b6fd4', fontWeight: 'bold' , fontSize: '20px' }}>{product.nightTaken ? '◎' : '×'}</span>
+            </p>
+            <p>
+              <strong>メモ：</strong>
+              {product.memo || 'メモはありません'}
+            </p>
+          </article>
+          ))}
     </section>
   )
 }
 
-function ProductManagement({ products, loading, onTogglePublished }) {
+function ProductManagement({ products, loading, onTogglePublished , onDelete}) {
   if (loading) {
-    return <p className="empty">商品を読み込み中です。</p>
+    return <p className="empty">記録を読み込み中です。</p>
   }
 
   if (products.length === 0) {
-    return <p className="empty">管理できる商品はまだありません。</p>
+    return <p className="empty">管理できる記録はまだありません。</p>
   }
 
   return (
     <table>
       <thead>
         <tr>
-          <th>商品ID</th>
-          <th>商品名</th>
-          <th>値段</th>
-          <th>公開 / 非公開</th>
+          <th>記録ID</th>
+          <th>日付</th>
+          <th>朝の服用</th>
+          <th>昼の服用</th>
+          <th>夜の服用</th>
           <th></th>
         </tr>
       </thead>
@@ -144,13 +161,17 @@ function ProductManagement({ products, loading, onTogglePublished }) {
         {products.map((product) => (
           <tr key={product.id}>
             <td>{product.id}</td>
-            <td>{product.name}</td>
-            <td><span>¥</span><span>{product.price.toLocaleString()}</span></td>
-            <td>{product.published ? '公開' : '非公開'}</td>
+            <td>{product.recordDate}</td>
+            <td style={{ color: product.morningTaken === 1 ? '#d64545' : '#3b6fd4', fontWeight: 'bold' , fontSize: '20px' }}>{product.morningTaken === 1 ? '◎' : '×'}</td>
+            <td style={{ color: product.noonTaken === 1 ? '#d64545' : '#3b6fd4', fontWeight: 'bold' , fontSize: '20px' }}>{product.noonTaken === 1 ? '◎' : '×'}</td>
+            <td style={{ color: product.nightTaken ? '#d64545' : '#3b6fd4', fontWeight: 'bold' , fontSize: '20px' }}>{product.nightTaken ? '◎' : '×'}</td>
             <td>
               <button type="button" onClick={() => onTogglePublished(product)}>
-                {product.published ? '非公開にする' : '公開する'}
+                {product.nightTaken ? '×にする' : '◎にする'}
               </button>
+
+              <button type="button" style={{ marginLeft: '80px' }} onClick={() => onDelete(product)}>削除</button>
+
             </td>
           </tr>
         ))}
@@ -161,10 +182,11 @@ function ProductManagement({ products, loading, onTogglePublished }) {
 
 function ProductRegistration({ onCreated }) {
   const [form, setForm] = useState({
-    name: '',
-    price: '',
-    stock: '',
-    published: false,
+    recordDate: '',
+    morningTaken: false,
+    noonTaken: false,
+    nightTaken: false,
+    memo: '',
   })
   const [submitting, setSubmitting] = useState(false)
 
@@ -181,10 +203,11 @@ function ProductRegistration({ onCreated }) {
     setSubmitting(true)
 
     await onCreated({
-      name: form.name,
-      price: Number(form.price),
-      stock: Number(form.stock),
-      published: form.published,
+      recordDate: form.recordDate,
+      morningTaken: Number(form.morningTaken),
+      noonTaken: Number(form.noonTaken),
+      nightTaken: form.nightTaken,
+      memo: form.memo,
     })
 
     setSubmitting(false)
@@ -193,51 +216,54 @@ function ProductRegistration({ onCreated }) {
   return (
     <form className="form" onSubmit={submitProduct}>
       <label>
-        商品名
+        日付
         <input
-          name="name"
-          value={form.name}
+            type="date"
+          name="recordDate"
+          value={form.recordDate}
           onChange={updateForm}
-          placeholder="商品名を入力してください"
-          required
-        />
-      </label>
-
-      <label>
-        値段
-        <input
-          name="price"
-          type="number"
-          min="1"
-          value={form.price}
-          onChange={updateForm}
-          placeholder="値段を入力してください"
-          required
-        />
-      </label>
-
-      <label>
-        在庫数
-        <input
-          name="stock"
-          type="number"
-          min="0"
-          max="100"
-          value={form.stock}
-          onChange={updateForm}
-          placeholder="在庫数を入力してください"
           required
         />
       </label>
 
       <label className="check">
         <input
-          name="published"
+            name="morningTaken"
+            type="checkbox"
+            checked={form.morningTaken}
+            onChange={updateForm}
+        />
+        朝の服用 のめた
+      </label>
+
+      <label className="check">
+        <input
+            name="noonTaken"
+            type="checkbox"
+            checked={form.noonTaken}
+            onChange={updateForm}
+        />
+        昼の服用 のめた
+      </label>
+
+      <label className="check">
+        <input
+          name="nightTaken"
           type="checkbox"
-          checked={form.published}
+          checked={form.nightTaken}
           onChange={updateForm}
         />
-        公開する
+        夜の服用 のめた
+      </label>
+
+      <label>
+        メモ
+        <textarea
+            name="memo"
+            value={form.memo}
+            onChange={updateForm}
+            placeholder="メモを入力してください"
+        />
       </label>
 
       <button type="submit" disabled={submitting}>
@@ -253,11 +279,11 @@ function AccessDeniedPage({ auth, onLogout }) {
       <Header auth={auth} onLogout={onLogout} />
       <main className="container narrow">
         <section className="page-head">
-          <p className="alert">商品管理、商品登録には管理者ユーザーでのログインが必要です。</p>
+          <p className="alert">記録管理、記録登録には管理者ユーザーでのログインが必要です。</p>
         </section>
 
         <div className="actions">
-          <a className="button" href="/product-list">商品一覧へ戻る</a>
+          <a className="button" href="/product-list">服用記録一覧へ戻る</a>
           {auth.authenticated && (
             <form onSubmit={onLogout}>
               <button type="submit">ログアウト</button>
@@ -284,14 +310,14 @@ function App() {
 
   const pageTitle = useMemo(() => {
     if (path === '/product-management') {
-      return '商品管理'
+      return '記録管理'
     }
 
     if (path === '/product-registration') {
-      return '商品登録'
+      return '記録登録'
     }
 
-    return '商品一覧'
+    return '服用記録一覧'
   }, [path])
 
   const loadAuth = async () => {
@@ -346,11 +372,11 @@ function App() {
       })
 
       if (response.status === 401 || response.status === 403) {
-        throw new Error('商品管理には管理者ログインが必要です。')
+        throw new Error('記録管理には管理者ログインが必要です。')
       }
 
       if (!response.ok) {
-        throw new Error(`商品一覧の取得に失敗しました。status: ${response.status}`)
+        throw new Error(`服用記録一覧の取得に失敗しました。status: ${response.status}`)
       }
 
       setProducts(await response.json())
@@ -380,11 +406,11 @@ function App() {
       })
 
       if (response.status === 401 || response.status === 403) {
-        throw new Error('商品登録には管理者ログインが必要です。')
+        throw new Error('記録登録には管理者ログインが必要です。')
       }
 
       if (!response.ok) {
-        throw new Error(`商品登録に失敗しました。status: ${response.status}`)
+        throw new Error(`記録登録に失敗しました。status: ${response.status}`)
       }
 
       window.location.href = '/product-management'
@@ -402,14 +428,14 @@ function App() {
     setMessage('')
 
     try {
-      const action = product.published ? 'hide' : 'publish'
+      const action = product.nightTaken ? 'hide' : 'publish'
       const response = await fetch(`${PRODUCT_MANAGEMENT_API_URL}/${product.id}/${action}`, {
         method: 'POST',
         credentials: 'include',
       })
 
       if (response.status === 401 || response.status === 403) {
-        throw new Error('公開 / 非公開の切り替えには管理者ログインが必要です。')
+        throw new Error('夜の服用の切り替えには管理者ログインが必要です。')
       }
 
       if (!response.ok) {
@@ -423,6 +449,22 @@ function App() {
         return
       }
 
+      setMessage(error.message)
+    }
+  }
+
+  const deleteProduct = async (product) => {
+    setMessage('')
+    try {
+      const response = await fetch(`${PRODUCT_MANAGEMENT_API_URL}/${product.id}`, {
+        method: 'DELETE',
+        credentials: 'include',
+      })
+      if (!response.ok) {
+        throw new Error(`削除に失敗しました。status: ${response.status}`)
+      }
+      await loadProducts()
+    } catch (error) {
       setMessage(error.message)
     }
   }
@@ -473,20 +515,20 @@ function App() {
             <>
               <div>
                 <h1>{pageTitle}</h1>
-                <p>商品情報を管理するページです。公開 / 非公開を切り替えることができます。</p>
+                <p>記録情報を管理するページです。夜の服用を切り替えることができます。</p>
 
               </div>
-              <a className="button" href="/product-registration">商品を登録する</a>
+              <a className="button" href="/product-registration">記録を登録する</a>
             </>
           ) : path === '/product-registration' ? (
             <div>
               <h1>{pageTitle}</h1>
-              <p>商品を登録することができるページです。</p>
+              <p>記録を登録することができるページです。</p>
             </div>
           ) : (
             <div>
               <h1>{pageTitle}</h1>
-              <p>商品一覧の公開ページです。</p>
+              <p>服用記録一覧の公開ページです。</p>
             </div>
           )}
         </section>
@@ -496,7 +538,7 @@ function App() {
         {path === '/product-registration' ? (
           <ProductRegistration onCreated={createProduct} />
         ) : path === '/product-management' ? (
-          <ProductManagement products={products} loading={loading} onTogglePublished={togglePublished} />
+          <ProductManagement products={products} loading={loading} onTogglePublished={togglePublished} onDelete={deleteProduct}/>
         ) : (
           <ProductList products={products} loading={loading} />
         )}

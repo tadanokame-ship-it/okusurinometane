@@ -10,16 +10,17 @@ import lombok.Setter;
 @Setter
 public class ProductForm7 {
 
-    @NotBlank(message = "商品名は必須です")
-    private String name;
+    @NotBlank(message = "日付は必須です")
+    private String recordDate;
 
-    @NotNull(message = "価格は必須です")
-    @Min(value = 1, message = "価格は1円以上で入力してください")
-    private Integer price;
+    @NotNull(message = "朝の服用は必須です")
+    @Min(value = 0, message = "朝の服用は0以上で入力してください")
+    private Integer morningTaken;
 
-    @NotNull(message = "在庫数は必須です")
-    @Min(value = 0, message = "在庫数は0以上で入力してください")
-    private Integer stock;
+    @NotNull(message = "昼の服用は必須です")
+    @Min(value = 0, message = "昼の服用は0以上で入力してください")
+    private Integer noonTaken;
 
-    private boolean published;
+    private boolean nightTaken;
+    private String memo;
 }

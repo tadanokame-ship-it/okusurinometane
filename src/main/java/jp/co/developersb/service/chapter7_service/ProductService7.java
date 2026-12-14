@@ -16,7 +16,7 @@ public class ProductService7 {
     }
 
     public List<ProductInfo7> findPublishedProducts() {
-        return productRepository.findByPublishedTrueOrderByIdDesc();
+        return productRepository.findAllByOrderByIdDesc();
     }
 
     public List<ProductInfo7> findAllProducts() {
@@ -25,24 +25,28 @@ public class ProductService7 {
 
     public ProductInfo7 create(ProductForm7 form) {
         var product = new ProductInfo7(
-                form.getName(),
-                form.getPrice(),
-                form.getStock(),
-                form.isPublished()
+                form.getRecordDate(),
+                form.getMorningTaken(),
+                form.getNoonTaken(),
+                form.isNightTaken()
         );
+        product.setMemo(form.getMemo());
 
         return productRepository.save(product);
     }
 
     public ProductInfo7 publish(Long id) {
         var product = productRepository.findById(id).orElseThrow();
-        product.setPublished(true);
+        product.setNightTaken(true);
         return productRepository.save(product);
     }
 
     public ProductInfo7 hide(Long id) {
         var product = productRepository.findById(id).orElseThrow();
-        product.setPublished(false);
+        product.setNightTaken(false);
         return productRepository.save(product);
+    }
+    public void delete(Long id) {
+        productRepository.deleteById(id);
     }
 }
