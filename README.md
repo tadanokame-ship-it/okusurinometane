@@ -11,31 +11,39 @@
 私は1日3回、漢方薬を服用していますが、「朝の分は飲んだかな」「昼はまだだったかな」と、服用したかどうかを忘れてしまうことがありました。
 そこで、朝・昼・夜の3つのタイミングごとに服用状況を記録できるアプリを開発しました。
 
-＜工夫した点＞
-・記録を「◎（赤）／×（青）」の記号と色で表し、一覧を開いた瞬間に服用状況がわかるようにしました。
-・最新の記録カードに色を付け、今日の記録をすぐに見つけられるようにしました。
+### ＜工夫した点＞
+- 記録を「◎（赤）／×（青）」の記号と色で表し、一覧を開いた瞬間に服用状況がわかるようにしました。
+- 最新の記録カードに色を付け、今日の記録をすぐに見つけられるようにしました。
 
-＜苦労した点＞
-・画面の見やすさを考えながら、カラーコードを調整すること。
-・開発中に発生したエラーの原因を調べ、修正すること。
+### ＜苦労した点＞
+- 画面の見やすさを考えながら、カラーコードを調整したこと。
+- 開発中に発生したエラーの原因を調べ、修正したこと。
 
 ## アプリケーションのデモ画像
 
-＜ログイン画面＞
-<img width="1919" height="1199" alt="スクリーンショット 2026-12-15 155039 png" src="https://github.com/user-attachments/assets/8d358c62-cb2b-4a4f-8ba7-94952e7d81d6" />
-ログインIDとパスワードでの認証機能を実装しました。
+### ＜ログイン画面＞
 
-＜一覧画面＞
-<img width="1919" height="1199" alt="スクリーンショット 2026-12-15 155203" src="https://github.com/user-attachments/assets/485f6049-fc17-4de3-8c20-538dc273bdf2" />
-朝・昼・夜の服用状況を◎／×で確認できます。
+<img width="1919" height="1199" alt="ログイン画面" src="https://github.com/user-attachments/assets/8d358c62-cb2b-4a4f-8ba7-94952e7d81d6" />
 
-＜登録画面＞
-<img width="1919" height="1199" alt="スクリーンショット 2026-12-15 155320" src="https://github.com/user-attachments/assets/f2567ca6-3c52-42f4-9320-9b1362d351ef" />
-日付と朝・昼・夜の服用状況、メモを登録できます。
+ログインIDとパスワードによる認証機能を実装しました。
 
-＜記録管理画面＞
-<img width="1919" height="1199" alt="スクリーンショット 2026-12-15 155241" src="https://github.com/user-attachments/assets/c2f20a4f-f895-4192-8a2a-751be24fd4ac" />
-夜の服用状態の切り替えと、記録の削除ができます。
+### ＜一覧画面＞
+
+<img width="1919" height="1199" alt="一覧画面" src="https://github.com/user-attachments/assets/485f6049-fc17-4de3-8c20-538dc273bdf2" />
+
+朝・昼・夜の服用状況を「◎／×」で一覧表示し、確認できます。
+
+### ＜登録画面＞
+
+<img width="1919" height="1199" alt="登録画面" src="https://github.com/user-attachments/assets/f2567ca6-3c52-42f4-9320-9b1362d351ef" />
+
+日付、朝・昼・夜の服用状況、メモを登録できます。
+
+### ＜記録管理画面＞
+
+<img width="1919" height="1199" alt="記録管理画面" src="https://github.com/user-attachments/assets/c2f20a4f-f895-4192-8a2a-751be24fd4ac" />
+
+夜の服用状態の変更や、登録した記録の削除ができます。
 
 ## 主な使用技術
 
@@ -66,15 +74,15 @@ erDiagram
 
 ## ローカル環境での起動方法
 
-＜必要環境＞
-・Java 21
-・Node.js
-・Docker（MySQL用）
-・Git
+### ＜必要環境＞
+- Java 21
+- Node.js
+- Docker（MySQL用）
+- Git
 
-＜起動手順＞
+### ＜起動手順＞
 1. Docker Desktopを起動し、MySQLコンテナを起動する
-2. IntelliJ IDEAでSpring Boot（バックエンド）を起動する（http://localhost:8080）
-3. productform-reactフォルダで `npm run dev` を実行する
-4. ブラウザで http://localhost:5173/ を開く
+2. IntelliJ IDEAでSpring Boot（バックエンド）を起動する
+3. `productform-react` フォルダで `npm run dev` を実行する
+4. ブラウザで `http://localhost:5173/` を開く
 5. ログインする（ID: admin / パスワード: password）
