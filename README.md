@@ -112,5 +112,9 @@ erDiagram
 2. IntelliJ IDEAでSpring Boot（バックエンド）を起動します。
 3. `productform-react` フォルダで `npm run dev` を実行します。
 4. ブラウザで `http://localhost:5173/` を開きます。
-5. ログインします。（ID: admin / パスワード: password）
-   ※ローカル確認用の仮アカウントです。
+5. ログインします。
+
+   - ID：`admin`
+   - パスワード：`password`
+
+   ※ ローカル環境での動作確認用アカウントです。
